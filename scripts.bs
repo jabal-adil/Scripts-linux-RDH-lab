@@ -1,0 +1,109 @@
+#===============================================================================
+# Script : init-lab-rhel.sh
+# Objet  : Création d'un lab pour maîtriser la gestion de fichiers sous RHEL
+# Usage  : bash init-lab-rhel.sh
+#===============================================================================
+ 
+# Définition du répertoire racine du lab
+LAB_ROOT="$HOME/lab-rhel"
+ 
+echo "=========================================="
+echo " Initialisation du lab RHEL"
+echo " Emplacement : $LAB_ROOT"
+echo "=========================================="
+ 
+# Suppression si existe déjà (optionnel, à commenter si besoin)
+# rm -rf "$LAB_ROOT"
+ 
+# -----------------------------------------------------------------------------
+# 01 - Création de répertoires
+# -----------------------------------------------------------------------------
+mkdir -p "$LAB_ROOT/01-creation-repertoires/projet-A"/{documents,scripts,archives}
+mkdir -p "$LAB_ROOT/01-creation-repertoires/projet-B"/{src,bin,logs}
+mkdir -p "$LAB_ROOT/01-creation-repertoires/projet-C"
+ 
+# -----------------------------------------------------------------------------
+# 02 - Création de fichiers
+# -----------------------------------------------------------------------------
+mkdir -p "$LAB_ROOT/02-creation-fichiers"/{textes,config,scripts}
+ 
+# Fichiers texte
+touch "$LAB_ROOT/02-creation-fichiers/textes/note1.txt"
+touch "$LAB_ROOT/02-creation-fichiers/textes/note2.txt"
+echo "# Rapport du lab RHEL" > "$LAB_ROOT/02-creation-fichiers/textes/rapport.md"
+ 
+# Fichiers de configuration
+cat > "$LAB_ROOT/02-creation-fichiers/config/app.conf" << 'EOF'
+server=localhost
+port=8080
+debug=true
+EOF
+ 
+cat > "$LAB_ROOT/02-creation-fichiers/config/settings.cfg" << 'EOF'
+[general]
+lang=fr
+theme=dark
+EOF
+ 
+# Scripts exemple
+cat > "$LAB_ROOT/02-creation-fichiers/scripts/backup.sh" << 'EOF'
+#!/bin/bash
+echo "Sauvegarde en cours..."
+EOF
+ 
+cat > "$LAB_ROOT/02-creation-fichiers/scripts/deploy.sh" << 'EOF'
+#!/bin/bash
+echo "Deploiement..."
+EOF
+ 
+chmod +x "$LAB_ROOT/02-creation-fichiers/scripts/"*.sh
+ 
+# -----------------------------------------------------------------------------
+# 03 - Copie de fichiers
+# -----------------------------------------------------------------------------
+mkdir -p "$LAB_ROOT/03-copie-fichiers/source/sous-dossier"
+mkdir -p "$LAB_ROOT/03-copie-fichiers/destination"
+ 
+echo "Contenu fichier 1" > "$LAB_ROOT/03-copie-fichiers/source/fichier1.txt"
+echo "Log applicatif" > "$LAB_ROOT/03-copie-fichiers/source/fichier2.log"
+echo "id,nom,valeur" > "$LAB_ROOT/03-copie-fichiers/source/sous-dossier/data.csv"
+echo "1,test,100" >> "$LAB_ROOT/03-copie-fichiers/source/sous-dossier/data.csv"
+ 
+# -----------------------------------------------------------------------------
+# 04 - Déplacement
+# -----------------------------------------------------------------------------
+mkdir -p "$LAB_ROOT/04-deplacement"/{depart,arrivee}
+touch "$LAB_ROOT/04-deplacement/depart/"{doc1.txt,doc2.txt,doc3.txt}
+ 
+# -----------------------------------------------------------------------------
+# 05 - Permissions
+# -----------------------------------------------------------------------------
+mkdir -p "$LAB_ROOT/05-permissions"/{public,prive,partage}
+echo "Fichier public"  > "$LAB_ROOT/05-permissions/public/info.txt"
+echo "Fichier prive"   > "$LAB_ROOT/05-permissions/prive/secret.txt"
+echo "Fichier partage" > "$LAB_ROOT/05-permissions/partage/commun.txt"
+ 
+chmod 755 "$LAB_ROOT/05-permissions/public"
+chmod 700 "$LAB_ROOT/05-permissions/prive"
+chmod 775 "$LAB_ROOT/05-permissions/partage"
+ 
+# -----------------------------------------------------------------------------
+# 06 - Sauvegardes
+# -----------------------------------------------------------------------------
+mkdir -p "$LAB_ROOT/06-sauvegardes"/{quotidien,hebdomadaire,archives}
+ 
+# -----------------------------------------------------------------------------
+# Rapport final
+# -----------------------------------------------------------------------------
+echo ""
+echo "Lab cree avec succes !"
+echo ""
+echo "Structure :"
+if command -v tree > /dev/null; then
+    tree -L 3 "$LAB_ROOT"
+else
+    find "$LAB_ROOT" -maxdepth 3 | sort
+fi
+ 
+echo ""
+echo "Pour commencer : cd $LAB_ROOT"
